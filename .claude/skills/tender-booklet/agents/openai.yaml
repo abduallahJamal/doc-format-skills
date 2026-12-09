@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tender Booklet"
+  short_description: "Assemble a tender/offer booklet with cover, TOC, mixed portrait/landscape sections and computed price-table totals."
+  default_prompt: "اجمع كتيب المناقصة: help me write the manifest JSON, then run build_booklet.py and deliver the booklet docx."
+policy:
+  allow_implicit_invocation: true
