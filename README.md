@@ -2,9 +2,9 @@
 
 **Arabic-first document formatting: turn chaotic client Word files into unified, printable documents — real heading styles, RTL complex-script typography, rebuilt tables, auto table of contents, page numbers — with a word-for-word fingerprint proving no content was lost. Agent Skills for OpenCode, Claude Code, Codex CLI, and DeepSeek Harness (`dsh`).**
 
-> Wave 1 of 3: `docx-reformatter` ships now. `official-docs` (Wave 2) and `tender-booklet` (Wave 3) follow in this same repo — see Roadmap in [CHANGELOG.md](CHANGELOG.md).
+> Wave 2 of 3: `docx-reformatter` and `official-docs` ship now. `tender-booklet` (Wave 3) follows in this same repo — see Roadmap in [CHANGELOG.md](CHANGELOG.md).
 
-[![CI](https://github.com/abduallahJamal/doc-format-skills/actions/workflows/validate.yml/badge.svg?label=CI)](https://github.com/abduallahJamal/doc-format-skills/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/Skills-1%20(3%20planned)-8250DF?style=flat-square)](#the-skills) [![Core](https://img.shields.io/badge/Core-python--docx-3776AB?style=flat-square)](#installation) [![Languages](https://img.shields.io/badge/Languages-Arabic%20RTL%20%2F%20English%20LTR-8B5E00?style=flat-square)](#native-arabic--english) [![OpenCode](https://img.shields.io/badge/OpenCode-ready-111827?style=flat-square)](#installation) [![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-D97757?style=flat-square)](#installation) [![Codex CLI](https://img.shields.io/badge/Codex%20CLI-ready-10A37F?style=flat-square)](#installation) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE) [![Arabic Docs](https://img.shields.io/badge/%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-1E2F83?style=flat-square)](README.ar.md)
+[![CI](https://github.com/abduallahJamal/doc-format-skills/actions/workflows/validate.yml/badge.svg?label=CI)](https://github.com/abduallahJamal/doc-format-skills/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/Skills-2%20(3%20planned)-8250DF?style=flat-square)](#the-skills) [![Core](https://img.shields.io/badge/Core-python--docx-3776AB?style=flat-square)](#installation) [![Languages](https://img.shields.io/badge/Languages-Arabic%20RTL%20%2F%20English%20LTR-8B5E00?style=flat-square)](#native-arabic--english) [![OpenCode](https://img.shields.io/badge/OpenCode-ready-111827?style=flat-square)](#installation) [![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-D97757?style=flat-square)](#installation) [![Codex CLI](https://img.shields.io/badge/Codex%20CLI-ready-10A37F?style=flat-square)](#installation) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE) [![Arabic Docs](https://img.shields.io/badge/%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-1E2F83?style=flat-square)](README.ar.md)
 
 **🇬🇧 English** · **[🇪🇬 العربية](README.ar.md)**
 
@@ -17,7 +17,7 @@ Client documents arrive chaotic: headings faked with big bold text, tables that 
 `doc-format-skills` separates the jobs:
 
 - **`docx-reformatter`** rebuilds an existing messy `.docx` into one style system and *proves* (word fingerprint) that only layout changed.
-- `official-docs` *(Wave 2)* — generates official letters/memos/minutes from structured data.
+- **`official-docs`** generates official letters/memos/minutes/decisions from structured data — letterhead, meta block, signature, cc — ready to sign.
 - `tender-booklet` *(Wave 3)* — assembles tender/offer booklets with covers, real TOC page numbers, mixed portrait/landscape sections and formatted price tables.
 
 Companion suite: [`abduallahJamal/doc-pack-audit`](https://github.com/abduallahJamal/doc-pack-audit) audits whether a pack of documents **agrees**; this suite makes them **presentable**.
@@ -27,7 +27,7 @@ Companion suite: [`abduallahJamal/doc-pack-audit`](https://github.com/abduallahJ
 | Skill | Role | Bundled Python CLI | Deterministic Core |
 | :--- | :--- | :--- | :--- |
 | **[`docx-reformatter`](skills/docx-reformatter/SKILL.md)** | Messy `.docx` → unified styles, RTL typography, rebuilt tables, auto TOC, header/footer, fingerprint-verified | `reformat_docx.py` | python-docx classification (styles/sizes/bold/numbering) + ordered-word fingerprint gate |
-| `official-docs` *(Wave 2)* | Official Arabic letters, memos, minutes, decisions from data JSON | `make_official.py` | python-docx templates, letterhead/meta/signature blocks |
+| **[`official-docs`](skills/official-docs/SKILL.md)** | Official Arabic letters, memos, minutes, decisions, statements from data JSON | `make_official.py` | python-docx templates, letterhead/meta/signature blocks |
 | `tender-booklet` *(Wave 3)* | Tender/offer booklet: cover, TOC, mixed orientation, formatted tables | `build_booklet.py` | python-docx sections + manifest engine |
 
 ---
@@ -87,6 +87,10 @@ python3 skills/docx-reformatter/scripts/reformat_docx.py messy.docx \
   --out clean.docx --toc auto --header "شركة النور للتجارة" \
   --report clean.report.json
 
+# Generate an official letter from data JSON (examples/official-letter.json)
+python3 skills/official-docs/scripts/make_official.py \
+  --data examples/official-letter.json --out letter.docx
+
 # Full deterministic validation (frontmatter, mirror hashes, generated messy fixture e2e)
 python3 scripts/validate.py
 ```
@@ -104,8 +108,11 @@ doc-format-skills/
 ├── assets/banner.svg
 ├── requirements.txt                     # python-docx
 ├── skills/                              # Canonical depth-1 flat skills source
-│   └── docx-reformatter/                # SKILL.md + scripts/reformat_docx.py (Wave 1)
-│       ├── references/format-rules.md
+│   ├── docx-reformatter/                # SKILL.md + scripts/reformat_docx.py (Wave 1)
+│   │   ├── references/format-rules.md
+│   │   └── agents/openai.yaml
+│   └── official-docs/                   # SKILL.md + scripts/make_official.py (Wave 2)
+│       ├── references/templates.md
 │       └── agents/openai.yaml
 ├── examples/
 │   ├── messy-sample.docx                # Deliberately chaotic Arabic fixture

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Official Docs"
+  short_description: "Generate print-ready official Arabic letters, memos, minutes, decisions and statements from data."
+  default_prompt: "اكتب خطاب رسمي: build the data JSON with me, then run make_official.py and deliver the signed-ready docx."
+policy:
+  allow_implicit_invocation: true

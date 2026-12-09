@@ -2,7 +2,7 @@
 
 **تنسيق مستندات عربي أولاً: حوّل ملفات Word الفوضوية إلى مستندات موحدة جاهزة للطباعة — أنماط عناوين حقيقية، خطوط عربية RTL، جداول معاد بناؤها، فهرس تلقائي، ترقيم صفحات — مع بصمة محتوى كلمة-بكلمة تثبت أن لا شيء ضاع. سكيلز لـ OpenCode وClaude Code وCodex CLI وDeepSeek Harness.**
 
-> الموجة الأولى من ثلاث: `docx-reformatter` متاح الآن. `official-docs` (الموجة 2) و`tender-booklet` (الموجة 3) يتبعان في نفس الريبو — انظر خارطة الطريق في [CHANGELOG.md](CHANGELOG.md).
+> الموجة الثانية من ثلاث: `docx-reformatter` و`official-docs` متاحان الآن. `tender-booklet` (الموجة 3) يتبع في نفس الريبو — انظر خارطة الطريق في [CHANGELOG.md](CHANGELOG.md).
 
 [![CI](https://github.com/abduallahJamal/doc-format-skills/actions/workflows/validate.yml/badge.svg?label=CI)](https://github.com/abduallahJamal/doc-format-skills/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/Skills-1%20(3%20planned)-8250DF?style=flat-square)](#السكيلز) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE) [![English Docs](https://img.shields.io/badge/English%20Docs-1E2F83?style=flat-square)](README.md)
 
@@ -17,7 +17,7 @@
 `doc-format-skills` بتفصل الشغل:
 
 - **`docx-reformatter`** بيعيد بناء ملف `.docx` فوضوي موجود جوه نظام تنسيق موحّد، و**بيثبت** (بصمة كلمات) إن اللي اتغير هو الشكل بس.
-- `official-docs` *(الموجة 2)* — إنشاء خطابات ومذكرات رسمية من بيانات منظمة.
+- **`official-docs`** بينشئ خطابات ومذكرات ومحاضر وقرارات رسمية من بيانات منظمة — ترويسة وبيانات أساسية وتوقيع وصورة إلى — جاهزة للتوقيع.
 - `tender-booklet` *(الموجة 3)* — تجميع كتيبات المناقصات والعروض: غلاف، فهرس بأرقام صفحات حقيقية، أقسام Portrait/Landscape مختلطة، وجداول أسعار منسقة.
 
 المجموعة المكملة: [`doc-pack-audit`](https://github.com/abduallahJamal/doc-pack-audit) بتدقق إن حزمة المستندات **متسقة**؛ المجموعة دي بتخليها **جاهزة للتقديم**.
@@ -27,7 +27,7 @@
 | السكيلز | الدور | CLI المرفق | المحرك الحتمي |
 | :--- | :--- | :--- | :--- |
 | **[`docx-reformatter`](skills/docx-reformatter/SKILL.md)** | ملف `.docx` فوضوي ← أنماط موحدة وخطوط RTL عربية وجداول معاد بناؤها وفهرس تلقائي — ببصمة محتوى | `reformat_docx.py` | تصنيف python-docx (أنماط/أحجام/عريض/ترقيم) + بوابة بصمة كلمات مرتبة |
-| `official-docs` *(الموجة 2)* | خطابات ومذكرات ومحاضر وقرارات رسمية من JSON بيانات | `make_official.py` | قوالب python-docx: ترويسة وبيانات وتوقيع |
+| **[`official-docs`](skills/official-docs/SKILL.md)** | خطابات ومذكرات ومحاضر وقرارات وإفادات رسمية من JSON بيانات | `make_official.py` | قوالب python-docx: ترويسة وبيانات وتوقيع |
 | `tender-booklet` *(الموجة 3)* | كتيب مناقصة: غلاف وفهرس واتجاهات مختلطة وجداول منسقة | `build_booklet.py` | أقسام python-docx + محرك manifest |
 
 ## 🛡️ بوابات منسّق الوورد (R1–R5)
@@ -55,6 +55,7 @@ cd doc-format-skills
 ```
 python install.py --target all --scope global --install-deps
 python skills/docx-reformatter/scripts/reformat_docx.py messy.docx --out clean.docx --report clean.report.json
+python skills/official-docs/scripts/make_official.py --data examples/official-letter.json --out letter.docx
 python scripts/validate.py
 ```
 
@@ -65,6 +66,7 @@ python scripts/validate.py
 ```
 doc-format-skills/
 ├── skills/docx-reformatter/          # الموجة 1: SKILL.md + scripts/reformat_docx.py
+├── skills/official-docs/             # الموجة 2: SKILL.md + scripts/make_official.py
 ├── examples/messy-sample.docx        # نموذج فوضوي + sample-output/ النتيجة
 ├── .opencode/ .claude/ .agents/ .dsh/  # نسخ متزامنة للمصدر
 ├── scripts/                          # sync-platforms.py · validate.py

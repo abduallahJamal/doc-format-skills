@@ -5,6 +5,6 @@
   "author": {
     "name": "Abduallah Jamal"
   },
-  "skills": ["./skills/docx-reformatter"],
+  "skills": ["./skills/docx-reformatter", "./skills/official-docs"],
   "license": "MIT"
 }

@@ -6,8 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Roadmap
-- Wave 2: `official-docs` — official Arabic letters, memos, minutes, decisions.
 - Wave 3: `tender-booklet` — tender/offer booklet assembly with mixed orientation.
+
+### Added (Wave 2 — 2026-12-09)
+- `official-docs` skill: generate official Arabic documents (letter, memo, minutes, decision, statement) from data JSON with letterhead, meta block, justified RTL body, signature block, cc/attachments. Ref numbers and dates are printed verbatim, never invented.
 
 ## [1.0.0] — 2026-12-09 (Wave 1)
 

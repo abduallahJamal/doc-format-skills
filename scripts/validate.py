@@ -175,7 +175,11 @@ def check_official(tmp: Path) -> None:
     if proc.returncode != 0:
         return
     data = json.loads(data_path.read_text(encoding="utf-8"))
-    text = "\n".join(p.text for p in Document(str(out)).paragraphs)
+    reopened = Document(str(out))
+    text = "\n".join(
+        [p.text for p in reopened.paragraphs]
+        + [c.text for t in reopened.tables for r in t.rows for c in r.cells]
+    )
     check("official-docs e2e: subject present", data["subject"] in text)
     check("official-docs e2e: ref number present", data["ref_no"] in text)
     check("official-docs e2e: signatory present", data["signatory"]["name"] in text)
