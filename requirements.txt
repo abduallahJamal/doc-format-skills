@@ -1,0 +1,2 @@
+# doc-format-skills requires python-docx for .docx reading/writing.
+python-docx>=1.1.0

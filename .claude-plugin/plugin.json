@@ -1,0 +1,10 @@
+{
+  "name": "doc-format-skills",
+  "version": "1.0.0",
+  "description": "Document formatting suite: reformat messy Word files, generate official Arabic letters/memos, and assemble tender booklets with mixed orientation and formatted tables.",
+  "author": {
+    "name": "Abduallah Jamal"
+  },
+  "skills": ["./skills/docx-reformatter"],
+  "license": "MIT"
+}

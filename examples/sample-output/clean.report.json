@@ -1,0 +1,19 @@
+{
+  "source": "examples\\messy-sample.docx",
+  "output": "examples\\sample-output\\clean.docx",
+  "fingerprint_match": true,
+  "words_before": 100,
+  "words_after": 100,
+  "classification": {
+    "body": 5,
+    "heading1": 4,
+    "list": 2,
+    "table": 1
+  },
+  "headings_detected": 4,
+  "toc_inserted": true,
+  "notes": [
+    "Source headers/footers were rebuilt from flags, not copied.",
+    "Images, text boxes, footnotes and comments are not carried over (v1)."
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Word Reformatter"
+  short_description: "Rebuild a messy Word document into a clean unified-style file with TOC, tables and page numbers — fingerprint-verified."
+  default_prompt: "نسق ملف الوورد ده: run reformat_docx.py on this .docx, verify the fingerprint report, and deliver the clean file plus report."
+policy:
+  allow_implicit_invocation: true
